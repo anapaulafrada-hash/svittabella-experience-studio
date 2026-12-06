@@ -38,6 +38,7 @@ import tatianaImg from "@/assets/tatiana-wagner-hamasaki.webp";
 import dermaplaningImg from "@/assets/dermaplaning-spazio-vitta-bella.webp";
 import { getAnalyticsMeasurementId } from "@/lib/analytics.functions";
 import { useScrollAnimations } from "@/hooks/use-scroll-animations";
+import { useSignatureEffects } from "@/hooks/use-signature-effects";
 
 declare global {
   interface Window {
@@ -176,6 +177,7 @@ function Index() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   useScrollAnimations(setOpen);
+  useSignatureEffects();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -232,6 +234,7 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <div aria-hidden data-scroll-progress className="scroll-progress" />
       {/* NAV */}
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
@@ -255,7 +258,7 @@ function Index() {
               ["Depoimentos", "#depoimentos"],
               ["Visite", "#visite"],
             ].map(([label, href]) => (
-              <a key={href} href={href} className="text-sm text-foreground/80 transition hover:text-[var(--color-rose-deep)]">
+              <a key={href} href={href} className="nav-link text-sm text-foreground/80 transition hover:text-[var(--color-rose-deep)]">
                 {label}
               </a>
             ))}
@@ -263,7 +266,8 @@ function Index() {
           <a
             href="https://app.spaziovittabella.com.br"
 
-            className="hidden items-center gap-2 rounded-full bg-[var(--color-rose-deep)] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-cream)] shadow-gold transition hover:bg-[var(--color-rose)] md:inline-flex"
+            data-magnetic
+            className="btn-shine hidden items-center gap-2 rounded-full bg-[var(--color-rose-deep)] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-cream)] shadow-gold transition hover:bg-[var(--color-rose)] md:inline-flex"
           >
             Agendar
             <ArrowRight className="h-3.5 w-3.5" />
@@ -306,6 +310,7 @@ function Index() {
           className="pointer-events-none absolute -bottom-32 -left-32 h-[420px] w-[420px] rounded-full opacity-40 blur-3xl"
           style={{ background: "radial-gradient(closest-side, var(--color-rose), transparent)" }}
         />
+        <canvas aria-hidden data-petals className="pointer-events-none absolute inset-0 h-full w-full" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-6 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-gold)]/40 bg-background/60 px-4 py-1.5 backdrop-blur-sm">
@@ -315,8 +320,8 @@ function Index() {
               </span>
             </div>
             <h1 className="mt-6 font-display text-[2.5rem] leading-[1.05] text-[var(--color-rose-deep)] sm:text-5xl md:text-7xl">
-              Onde a sua beleza
-              <span className="block italic text-gradient-gold">floresce em cuidado.</span>
+              <span data-hero-line className="block">Onde a sua beleza</span>
+              <span data-hero-line className="block italic text-gradient-gold">floresce em cuidado.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/70 md:text-lg">
               Um espaço pensado para você desacelerar, ser ouvida e ver sua melhor versão emergir. Estética avançada, mãos atentas
@@ -326,7 +331,8 @@ function Index() {
               <a
                 href="https://app.spaziovittabella.com.br"
 
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-rose-deep)] px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-cream)] shadow-gold transition hover:translate-y-[-2px] hover:bg-[var(--color-rose)] sm:px-7 sm:text-xs sm:tracking-[0.22em]"
+                data-magnetic
+                className="btn-shine btn-shine-auto inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-rose-deep)] px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-cream)] shadow-gold transition hover:bg-[var(--color-rose)] sm:px-7 sm:text-xs sm:tracking-[0.22em]"
               >
                 Agende sua experiência
                 <ArrowRight className="h-4 w-4" />
@@ -358,12 +364,12 @@ function Index() {
           </div>
 
           <div className="md:col-span-6">
-            <div className="relative">
+            <div data-tilt className="relative will-change-transform">
               <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-[var(--color-gold-light)]/40 to-[var(--color-rose)]/20 blur-2xl" />
               <div className="relative overflow-hidden rounded-[2rem] shadow-soft ring-1 ring-[var(--color-gold)]/40">
                 <img data-parallax src={heroImg} alt="Sala de tratamento Spazio Vitta Bella" width={1600} height={1200} className="aspect-[4/5] w-full object-cover" />
               </div>
-              <div className="absolute -bottom-6 -left-6 hidden w-56 rounded-2xl bg-background/95 p-4 shadow-soft ring-1 ring-border backdrop-blur md:block">
+              <div className="float-soft absolute -bottom-6 -left-6 hidden w-56 rounded-2xl bg-background/95 p-4 shadow-soft ring-1 ring-border backdrop-blur md:block">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-rose)]/15">
                     <Flower2 className="h-5 w-5 text-[var(--color-rose-deep)]" />
@@ -374,7 +380,8 @@ function Index() {
                   </div>
                 </div>
               </div>
-              <div className="absolute -top-6 -right-6 hidden h-24 w-24 items-center justify-center rounded-full bg-[var(--color-gold)] font-display text-xs uppercase tracking-[0.2em] text-[var(--color-cream)] shadow-gold md:flex">
+              <div className="float-soft-delay absolute -top-6 -right-6 hidden h-24 w-24 items-center justify-center rounded-full bg-[var(--color-gold)] font-display text-xs uppercase tracking-[0.2em] text-[var(--color-cream)] shadow-gold md:flex">
+                <span aria-hidden className="spin-slow pointer-events-none absolute -inset-2 rounded-full border border-dashed border-[var(--color-gold)]/70" />
                 <span className="text-center leading-tight">Estética<br />Avançada</span>
               </div>
             </div>
@@ -401,7 +408,8 @@ function Index() {
               <div
                 key={title}
                 data-reveal-card
-                className="group relative overflow-hidden rounded-3xl border border-[var(--color-gold)]/20 bg-background p-8 transition hover:shadow-soft"
+                data-spotlight
+                className="group relative overflow-hidden rounded-3xl border border-[var(--color-gold)]/20 bg-background p-8 transition duration-500 hover:-translate-y-1 hover:shadow-soft"
               >
                 <div className="absolute -top-10 -right-10 h-32 w-32 rounded-full bg-[var(--color-rose)]/8 transition group-hover:scale-125" />
                 <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--color-gold-light)] to-[var(--color-gold)] text-[var(--color-cream)] shadow-gold">
@@ -414,6 +422,22 @@ function Index() {
           </div>
         </div>
       </section>
+
+      {/* RIBBON */}
+      <div className="border-y border-[var(--color-gold)]/25 bg-[var(--color-rose-deep)] py-4 text-[var(--color-cream)]">
+        <div className="marquee" aria-label="Tratamentos em destaque">
+          {[0, 1].map((copy) => (
+            <ul key={copy} aria-hidden={copy === 1 || undefined} className="marquee-track">
+              {[...treatments.map((t) => t.name), "Pilates"].map((name) => (
+                <li key={name} className="flex items-center gap-10 whitespace-nowrap font-display text-lg italic sm:text-xl">
+                  {name}
+                  <Sparkles aria-hidden className="h-3.5 w-3.5 text-[var(--color-gold-light)]" />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
 
       {/* TREATMENTS */}
       <section id="tratamentos" className="relative py-16 sm:py-24 md:py-32">
@@ -435,17 +459,18 @@ function Index() {
               <article
                 key={t.name}
                 data-reveal-card
-                className="group relative overflow-hidden rounded-3xl bg-[var(--color-cream)] ring-1 ring-[var(--color-gold)]/15 transition hover:ring-[var(--color-gold)]/60 hover:shadow-soft"
+                data-spotlight
+                className="group relative overflow-hidden rounded-3xl bg-[var(--color-cream)] ring-1 ring-[var(--color-gold)]/15 transition duration-500 hover:-translate-y-1.5 hover:ring-[var(--color-gold)]/60 hover:shadow-soft"
               >
                 {t.img ? (
-                  <div className="relative aspect-[5/4] overflow-hidden">
+                  <div data-curtain className="relative aspect-[5/4] overflow-hidden">
                     <img
                       src={t.img}
                       alt={t.alt ?? t.name}
                       width={1200}
                       height={960}
                       loading="lazy"
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                      className="h-full w-full object-cover transition duration-1000 ease-out group-hover:scale-110"
                     />
                     {t.badge && (
                       <span className="absolute top-3 left-3 rounded-full bg-[var(--color-cream)]/90 px-3 py-1 text-[10px] uppercase tracking-[0.24em] text-[var(--color-rose-deep)] ring-1 ring-[var(--color-gold)]/50 backdrop-blur-sm">
@@ -496,7 +521,8 @@ function Index() {
             </p>
             <a
               href="https://app.spaziovittabella.com.br"
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--color-rose-deep)] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.22em] text-[var(--color-cream)] shadow-gold transition hover:bg-[var(--color-rose)]"
+              data-magnetic
+              className="btn-shine mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--color-rose-deep)] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.22em] text-[var(--color-cream)] shadow-gold transition hover:bg-[var(--color-rose)]"
             >
               Agende seu horário
               <ArrowRight className="h-4 w-4" />
@@ -515,7 +541,7 @@ function Index() {
         <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
           <div className="rounded-[2rem] border border-[var(--color-gold)]/25 bg-[var(--color-cream)] p-6 shadow-soft sm:p-10 md:p-12">
             <div className="grid gap-8 md:grid-cols-[minmax(0,320px)_1fr] md:items-center md:gap-12">
-              <figure className="mx-auto w-full max-w-[320px] md:mx-0">
+              <figure data-tilt className="mx-auto w-full max-w-[320px] will-change-transform md:mx-0">
                 <div className="relative overflow-hidden rounded-[1.75rem] border border-[var(--color-gold)]/30 shadow-soft">
                   <img
                     src={tatianaImg}
@@ -676,7 +702,8 @@ function Index() {
                   <li
                     key={title}
                     data-reveal-card
-                    className="rounded-2xl border border-[var(--color-gold)]/20 bg-background p-5 transition hover:border-[var(--color-leaf)]/50 hover:shadow-soft"
+                    data-spotlight
+                    className="relative overflow-hidden rounded-2xl border border-[var(--color-gold)]/20 bg-background p-5 transition duration-500 hover:-translate-y-1 hover:border-[var(--color-leaf)]/50 hover:shadow-soft"
                   >
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-leaf)]/12 text-[var(--color-leaf)]">
                       <Icon className="h-5 w-5" />
@@ -700,7 +727,8 @@ function Index() {
                     href="https://wa.me/5511978813648?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20aula%20experimental%20de%20Pilates."
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-rose-deep)] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-cream)] shadow-gold transition hover:bg-[var(--color-rose)]"
+                    data-magnetic
+                    className="btn-shine inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-rose-deep)] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-cream)] shadow-gold transition hover:bg-[var(--color-rose)]"
                   >
                     Aula experimental
                     <ArrowRight className="h-4 w-4" />
@@ -753,7 +781,11 @@ function Index() {
               mesma dedicação que aplicamos a cada técnica.
             </p>
 
-            <ol className="mt-10 space-y-6">
+            <div data-timeline className="relative mt-10">
+            <span aria-hidden className="pointer-events-none absolute top-5 bottom-5 left-5 w-px -translate-x-1/2 bg-[var(--color-gold)]/20">
+              <span data-timeline-fill className="timeline-fill absolute inset-0 bg-gradient-to-b from-[var(--color-gold-light)] to-[var(--color-gold)]" />
+            </span>
+            <ol className="relative space-y-6">
               {[
                 ["Acolhimento", "Você é recebida com chá, aroma e uma conversa sem pressa."],
                 ["Plano Personalizado", "Uma avaliação cuidadosa traduz seus desejos em um protocolo único."],
@@ -761,7 +793,7 @@ function Index() {
                 ["Pós & Continuidade", "Acompanhamento e orientações para que sua transformação continue em casa."],
               ].map(([t, d], i) => (
                 <li key={t} data-reveal-card className="flex gap-5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--color-gold)]/50 font-display text-sm text-[var(--color-gold-light)]">
+                  <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--color-gold)]/50 bg-[var(--color-rose-deep)] font-display text-sm text-[var(--color-gold-light)]">
                     0{i + 1}
                   </div>
                   <div>
@@ -771,6 +803,7 @@ function Index() {
                 </li>
               ))}
             </ol>
+            </div>
           </div>
         </div>
       </section>
@@ -787,7 +820,7 @@ function Index() {
 
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {testimonials.map((t) => (
-              <figure key={t.name} data-reveal-card className="rounded-3xl bg-background p-8 shadow-soft ring-1 ring-[var(--color-gold)]/20">
+              <figure key={t.name} data-reveal-card data-spotlight className="relative overflow-hidden rounded-3xl bg-background p-8 shadow-soft ring-1 ring-[var(--color-gold)]/20 transition duration-500 hover:-translate-y-1">
                 <div className="flex items-center gap-1">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="h-4 w-4 fill-[var(--color-gold)] text-[var(--color-gold)]" />
@@ -866,7 +899,7 @@ function Index() {
             </div>
           </div>
 
-          <div className="relative">
+          <div data-tilt className="relative will-change-transform">
             <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-[var(--color-rose)]/15 to-[var(--color-gold-light)]/30 blur-2xl" />
             <div className="relative overflow-hidden rounded-[2rem] shadow-soft ring-1 ring-[var(--color-gold)]/40">
               <img data-parallax src={limpezaPeleImg} alt="Cuidado facial" width={1200} height={1400} loading="lazy" className="aspect-[4/5] w-full object-cover" />
@@ -917,7 +950,7 @@ function Index() {
         target="_blank"
         rel="noreferrer"
         aria-label="Fale conosco no WhatsApp"
-        className="fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_-8px_rgba(37,211,102,0.55)] transition hover:scale-105 hover:shadow-[0_14px_40px_-10px_rgba(37,211,102,0.65)] sm:bottom-6 sm:right-6 sm:h-16 sm:w-16"
+        className="wa-pulse fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_-8px_rgba(37,211,102,0.55)] transition hover:scale-105 hover:shadow-[0_14px_40px_-10px_rgba(37,211,102,0.65)] sm:bottom-6 sm:right-6 sm:h-16 sm:w-16"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"

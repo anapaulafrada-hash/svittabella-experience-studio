@@ -4,3 +4,4 @@
 - [x] Tornar clicável o Instagram @amunizfrada na assinatura
 - [x] Adicionar entradas, sequência de cards, contagens, parallax e rolagem suave sem alterar o site
 - [x] Conferir animações, conteúdo preservado e funcionamento sem JavaScript
+- [x] Efeitos de assinatura: linha dourada de progresso, menu que marca a seção ativa, título do topo surgindo do desfoque, pétalas flutuando, faixa animada de tratamentos, fotos que abrem como cortina, luz que segue o cursor nos cards, fotos com inclinação 3D, botões magnéticos com brilho, linha do tempo que se desenha e pulso no WhatsApp — tudo desligado para quem prefere menos movimento
